@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nimbus Bank — Support Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Build-free React: CDN React/ReactDOM + in-browser Babel JSX transpilation.
+       Fine for a demo; swap in Vite/CRA if you want a real bundler later. -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script>
+    // Load + transpile app.jsx ourselves (classic runtime) instead of relying on
+    // Babel standalone's automatic script-tag scan, whose default "automatic" JSX
+    // runtime tries to `import` from "react/jsx-runtime" - which fails with a
+    // plain <script> (no module system) even though React/ReactDOM are on window.
+    fetch("/src/app.jsx")
+      .then((r) => r.text())
+      .then((code) => {
+        const { code: transformed } = Babel.transform(code, {
+          presets: [["react", { runtime: "classic" }]],
+        });
+        (0, eval)(transformed);
+      });
+  </script>
+</body>
+</html>
